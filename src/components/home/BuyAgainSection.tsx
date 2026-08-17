@@ -154,12 +154,12 @@ const styles = StyleSheet.create({
     color: Palette.charcoalMuted,
   },
   scrollContent: {
-    paddingHorizontal: 10,
-    gap: 8,
+    paddingHorizontal: 12,
+    gap: 10,
     paddingBottom: 2,
   },
   card: {
-    width: 145,
+    width: 210,
     backgroundColor: Palette.cardBg,
     borderRadius: Radius.card,
     padding: 10,
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   },
   imageWrapper: {
     width: '100%',
-    height: 90,
+    height: 110,
     borderRadius: Radius.sm,
     overflow: 'hidden',
     backgroundColor: Palette.sandBg,

@@ -263,14 +263,14 @@ const styles = StyleSheet.create({
     color: Palette.white,
   },
   scrollContent: {
-    padding: 16,
-    paddingBottom: 110,
+    padding: 14,
+    paddingBottom: 20,
   },
   orderCard: {
     backgroundColor: Palette.cardBg,
     borderRadius: Radius.card,
-    padding: 16,
-    marginBottom: 14,
+    padding: 14,
+    marginBottom: 10,
     borderWidth: 1,
     borderColor: Palette.surfaceBorder,
   },

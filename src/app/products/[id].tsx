@@ -9,7 +9,7 @@ import {
   Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   ArrowLeft,
   Heart,
@@ -32,6 +32,7 @@ import { Product } from '@/types';
 
 export default function ProductDetailsScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const {
     products,
@@ -42,6 +43,12 @@ export default function ProductDetailsScreen() {
     toggleWishlist,
     isInWishlist,
   } = useApp();
+
+  const isIOS = Platform.OS === 'ios';
+  const bottomInset = insets.bottom;
+  const bottomPadding = isIOS
+    ? (bottomInset > 0 ? bottomInset : 16)
+    : (bottomInset > 0 ? bottomInset + 4 : 8);
 
   const product = products.find((p) => p.id === id) || PRODUCTS[0];
   const store = stores.find((s) => s.id === product.storeId) || stores[0];
@@ -219,7 +226,7 @@ export default function ProductDetailsScreen() {
       </ScrollView>
 
       {/* Bottom Sticky Action Bar */}
-      <View style={[styles.bottomBar, Shadows.floating]}>
+      <View style={[styles.bottomBar, { paddingBottom: bottomPadding }]}>
         <View style={styles.quantityCol}>
           <QuantitySelector
             quantity={quantity}
@@ -234,16 +241,10 @@ export default function ProductDetailsScreen() {
           activeOpacity={0.88}
           onPress={handleBuyNow}
           style={styles.buyNowBtn}>
-          <ShoppingBag size={16} color={Palette.white} />
+          <ShoppingBag size={15} color={Palette.white} />
           <Text style={styles.buyNowText}>Buy Now</Text>
         </TouchableOpacity>
       </View>
-
-      {/* Floating Cart Bar */}
-      <FloatingCartBar
-        onPress={() => router.push('/cart')}
-        bottom={Platform.select({ ios: 96, default: 80 })}
-      />
     </View>
   );
 }
@@ -280,10 +281,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   scrollContent: {
-    paddingBottom: 120,
+    paddingBottom: 72,
   },
   imageShowcase: {
-    height: 280,
+    height: 260,
     width: '100%',
     backgroundColor: Palette.sandBg,
     position: 'relative',
@@ -294,12 +295,13 @@ const styles = StyleSheet.create({
   },
   discountBadge: {
     position: 'absolute',
-    bottom: 12,
+    bottom: 28,
     left: 14,
     backgroundColor: Palette.terracotta,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: Radius.xs,
+    zIndex: 5,
   },
   discountText: {
     fontFamily: Typography.fontFamily,
@@ -309,12 +311,13 @@ const styles = StyleSheet.create({
   },
   weightTag: {
     position: 'absolute',
-    bottom: 12,
+    bottom: 28,
     right: 14,
     backgroundColor: 'rgba(26, 25, 24, 0.85)',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: Radius.xs,
+    zIndex: 5,
   },
   weightText: {
     fontFamily: Typography.fontFamily,
@@ -324,10 +327,10 @@ const styles = StyleSheet.create({
   },
   infoCard: {
     backgroundColor: Palette.cardBg,
-    marginHorizontal: 16,
-    marginTop: -16,
+    marginHorizontal: 14,
+    marginTop: -18,
     borderRadius: Radius.card,
-    padding: 16,
+    padding: 14,
     borderWidth: 1,
     borderColor: Palette.surfaceBorder,
   },
@@ -335,7 +338,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   brandPill: {
     backgroundColor: Palette.mustardLight,
@@ -345,7 +348,7 @@ const styles = StyleSheet.create({
   },
   brandText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '800',
     color: Palette.mustardDark,
   },
@@ -356,14 +359,14 @@ const styles = StyleSheet.create({
   },
   productName: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '900',
     color: Palette.charcoal,
-    lineHeight: 26,
+    lineHeight: 24,
   },
   bengaliName: {
     fontFamily: Typography.bengaliFontFamily,
-    fontSize: 13,
+    fontSize: 12,
     color: Palette.charcoalMuted,
     marginTop: 2,
   },
@@ -371,7 +374,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 8,
   },
   priceGroup: {
     flexDirection: 'row',
@@ -380,13 +383,13 @@ const styles = StyleSheet.create({
   },
   currentPrice: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '900',
     color: Palette.charcoal,
   },
   mrpPrice: {
     fontFamily: Typography.fontFamily,
-    fontSize: 15,
+    fontSize: 14,
     color: Palette.charcoalSubtle,
     textDecorationLine: 'line-through',
   },
@@ -398,7 +401,7 @@ const styles = StyleSheet.create({
   },
   saveBadgeText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '800',
     color: Palette.sageDark,
   },
@@ -406,37 +409,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Palette.sandBg,
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 2.5,
     borderRadius: Radius.xs,
-    gap: 4,
+    gap: 3,
   },
   ratingText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11.5,
+    fontSize: 11,
     fontWeight: '800',
     color: Palette.charcoal,
   },
   taxesText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10,
+    fontSize: 9.5,
     color: Palette.charcoalSubtle,
-    marginTop: 4,
+    marginTop: 3,
   },
   storeOriginBox: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FAF5ED',
-    padding: 10,
+    padding: 9,
     borderRadius: Radius.card,
-    marginTop: 12,
+    marginTop: 10,
     borderWidth: 1,
     borderColor: '#EFE5D4',
-    gap: 10,
+    gap: 8,
   },
   storeAvatar: {
-    width: 38,
-    height: 38,
+    width: 36,
+    height: 36,
     borderRadius: Radius.sm,
   },
   storeOriginInfo: {
@@ -444,93 +447,93 @@ const styles = StyleSheet.create({
   },
   packedByLabel: {
     fontFamily: Typography.fontFamily,
-    fontSize: 9,
+    fontSize: 8.5,
     fontWeight: '800',
     color: Palette.terracotta,
     textTransform: 'uppercase',
   },
   storeOriginName: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 14,
+    fontSize: 13.5,
     fontWeight: '800',
     color: Palette.charcoal,
   },
   storeOriginDistance: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     color: Palette.charcoalMuted,
     marginTop: 1,
   },
   storeVisitPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
     backgroundColor: Palette.terracottaLight,
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 2.5,
     borderRadius: Radius.xs,
   },
   storeVisitText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: '800',
     color: Palette.terracotta,
   },
   descSection: {
-    marginTop: 16,
-    paddingTop: 14,
+    marginTop: 12,
+    paddingTop: 10,
     borderTopWidth: 1,
     borderColor: Palette.surfaceBorder,
   },
   descTitle: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '800',
     color: Palette.charcoal,
-    marginBottom: 6,
+    marginBottom: 4,
   },
   descText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 12.5,
+    fontSize: 12,
     color: Palette.charcoalMuted,
-    lineHeight: 18,
+    lineHeight: 16,
   },
   highlightsGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 16,
-    paddingTop: 14,
+    marginTop: 12,
+    paddingTop: 10,
     borderTopWidth: 1,
     borderColor: Palette.surfaceBorder,
   },
   highlightItem: {
     alignItems: 'center',
-    gap: 4,
+    gap: 3,
     flex: 1,
   },
   highlightText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '800',
     color: Palette.charcoal,
     textAlign: 'center',
   },
   relatedSection: {
-    marginTop: 18,
-    paddingHorizontal: 16,
+    marginTop: 14,
+    paddingHorizontal: 14,
   },
   relatedHeader: {
-    marginBottom: 10,
+    marginBottom: 8,
   },
   relatedTitle: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '800',
     color: Palette.charcoal,
   },
   relatedSub: {
     fontFamily: Typography.bengaliFontFamily,
-    fontSize: 11.5,
+    fontSize: 11,
     color: Palette.charcoalMuted,
   },
   relatedGrid: {
@@ -540,7 +543,7 @@ const styles = StyleSheet.create({
   },
   relatedItemWrapper: {
     width: '48.5%',
-    marginBottom: 12,
+    marginBottom: 8,
   },
   bottomBar: {
     position: 'absolute',
@@ -548,14 +551,14 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     backgroundColor: Palette.white,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 24,
+    paddingHorizontal: 14,
+    paddingTop: 8,
     borderTopWidth: 1,
     borderColor: Palette.surfaceBorder,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
+    ...Shadows.floating,
   },
   quantityCol: {
     flex: 1,
@@ -566,14 +569,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 12,
+    paddingVertical: 10,
     borderRadius: Radius.button,
     gap: 6,
   },
   buyNowText: {
     fontFamily: Typography.fontFamily,
     color: Palette.white,
-    fontSize: 14,
+    fontSize: 13.5,
     fontWeight: '800',
   },
 });

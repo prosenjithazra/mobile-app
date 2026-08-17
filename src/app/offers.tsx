@@ -11,6 +11,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowLeft, Tag, Copy, Check, Sparkles } from 'lucide-react-native';
 import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
+import { CustomerBottomBar } from '@/components/navigation/CustomerBottomBar';
 import { useApp } from '@/context/AppContext';
 import { OFFERS } from '@/data/offers';
 import { Offer } from '@/types';
@@ -121,6 +122,9 @@ export default function OffersScreen() {
           })}
         </View>
       </ScrollView>
+
+      {/* Customer Bottom Bar */}
+      <CustomerBottomBar />
     </SafeAreaView>
   );
 }
@@ -163,7 +167,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 40,
+    paddingBottom: 16,
   },
   topBanner: {
     backgroundColor: Palette.mustardLight,

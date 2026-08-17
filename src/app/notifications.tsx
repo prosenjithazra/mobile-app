@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react-native';
 import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
+import { CustomerBottomBar } from '@/components/navigation/CustomerBottomBar';
 import { useApp } from '@/context/AppContext';
 import { NotificationItem } from '@/types';
 
@@ -111,6 +112,9 @@ export default function NotificationsScreen() {
           ))}
         </View>
       </ScrollView>
+
+      {/* Customer Bottom Navigation Bar */}
+      <CustomerBottomBar />
     </SafeAreaView>
   );
 }
@@ -160,8 +164,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   scrollContent: {
-    padding: 16,
-    paddingBottom: 40,
+    padding: 14,
+    paddingBottom: 16,
   },
   notificationsList: {
     gap: 10,

@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   scrollContent: {
-    paddingBottom: 68,
+    paddingBottom: 12,
   },
   searchBar: {
     flexDirection: 'row',

@@ -20,6 +20,7 @@ import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { PopularProductCard } from '@/components/home/PopularProductCard';
 import { FloatingCartBar } from '@/components/cart/FloatingCartBar';
+import { CustomerBottomBar } from '@/components/navigation/CustomerBottomBar';
 import { CATEGORIES } from '@/data/categories';
 import { Product } from '@/types';
 
@@ -133,8 +134,11 @@ export default function CategoryScreen() {
       {/* Floating Cart Bar */}
       <FloatingCartBar
         onPress={() => router.push('/cart')}
-        bottom={Platform.select({ ios: 28, default: 20 })}
+        bottom={Platform.select({ ios: 90, default: 72 })}
       />
+
+      {/* Persistent Customer Bottom Bar */}
+      <CustomerBottomBar />
     </SafeAreaView>
   );
 }
@@ -176,8 +180,8 @@ const styles = StyleSheet.create({
     color: Palette.charcoalMuted,
   },
   scrollContent: {
-    padding: 16,
-    paddingBottom: 110,
+    padding: 14,
+    paddingBottom: 16,
   },
   heroCard: {
     borderRadius: Radius.card,

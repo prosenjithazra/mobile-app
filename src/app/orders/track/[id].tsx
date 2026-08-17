@@ -22,6 +22,7 @@ import {
   Play,
 } from 'lucide-react-native';
 import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
+import { CustomerBottomBar } from '@/components/navigation/CustomerBottomBar';
 import { useApp } from '@/context/AppContext';
 import { TimelineTracker } from '@/components/orders/TimelineTracker';
 import { INITIAL_ORDERS } from '@/data/orders';
@@ -178,6 +179,9 @@ export default function OrderTrackScreen() {
           </View>
         </View>
       </ScrollView>
+
+      {/* Customer Bottom Navigation Bar */}
+      <CustomerBottomBar activeTab="orders" />
     </SafeAreaView>
   );
 }
@@ -235,7 +239,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 40,
+    paddingBottom: 16,
   },
   etaCard: {
     backgroundColor: Palette.cardBg,

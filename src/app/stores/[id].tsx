@@ -24,6 +24,7 @@ import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
 import { PopularProductCard } from '@/components/home/PopularProductCard';
 import { FloatingCartBar } from '@/components/cart/FloatingCartBar';
+import { CustomerBottomBar } from '@/components/navigation/CustomerBottomBar';
 import { STORES } from '@/data/stores';
 import { Product } from '@/types';
 
@@ -215,8 +216,11 @@ export default function StoreDetailsScreen() {
       {/* Floating Cart Bar */}
       <FloatingCartBar
         onPress={() => router.push('/cart')}
-        bottom={Platform.select({ ios: 28, default: 20 })}
+        bottom={Platform.select({ ios: 90, default: 72 })}
       />
+
+      {/* Customer Bottom Navigation Bar */}
+      <CustomerBottomBar activeTab="stores" />
     </View>
   );
 }
@@ -284,7 +288,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   scrollContent: {
-    paddingBottom: 90,
+    paddingBottom: 16,
   },
   storeInfoCard: {
     backgroundColor: Palette.cardBg,
