@@ -53,33 +53,33 @@ export default function StoreDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Top Banner Image with Floating Actions */}
-      <View style={styles.bannerContainer}>
-        <Image source={{ uri: store.bannerUrl }} style={styles.bannerImage} resizeMode="cover" />
-        <View style={styles.bannerGradient} />
-
-        <SafeAreaView style={styles.bannerNavRow} edges={['top']}>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={() => router.back()}
-            style={styles.navIconBtn}>
-            <ArrowLeft size={20} color={Palette.charcoal} />
-          </TouchableOpacity>
-
-          <View style={styles.navRightRow}>
-            <TouchableOpacity activeOpacity={0.8} style={styles.navIconBtn}>
-              <Share2 size={18} color={Palette.charcoal} />
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={0.8} style={styles.navIconBtn}>
-              <Heart size={18} color={Palette.charcoal} />
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
-      </View>
-
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
+        {/* Top Banner Image with Floating Actions */}
+        <View style={styles.bannerContainer}>
+          <Image source={{ uri: store.bannerUrl }} style={styles.bannerImage} resizeMode="cover" />
+          <View style={styles.bannerGradient} />
+
+          <SafeAreaView style={styles.bannerNavRow} edges={['top']}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => router.back()}
+              style={styles.navIconBtn}>
+              <ArrowLeft size={20} color={Palette.charcoal} />
+            </TouchableOpacity>
+
+            <View style={styles.navRightRow}>
+              <TouchableOpacity activeOpacity={0.8} style={styles.navIconBtn}>
+                <Share2 size={18} color={Palette.charcoal} />
+              </TouchableOpacity>
+              <TouchableOpacity activeOpacity={0.8} style={styles.navIconBtn}>
+                <Heart size={18} color={Palette.charcoal} />
+              </TouchableOpacity>
+            </View>
+          </SafeAreaView>
+        </View>
+
         {/* Store Header Info Card */}
         <View style={[styles.storeInfoCard, Shadows.card]}>
           {/* Shopkeeper Floating Avatar overlapping banner and card */}
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.ivoryBg,
   },
   bannerContainer: {
-    height: 190,
+    height: 210,
     width: '100%',
     position: 'relative',
   },
@@ -249,6 +249,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingTop: 8,
+    zIndex: 20,
   },
   navIconBtn: {
     width: 36,
