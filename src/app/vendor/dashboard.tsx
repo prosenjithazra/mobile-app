@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 24,
+    paddingBottom: 48,
   },
   storeStatusCard: {
     backgroundColor: Palette.cardBg,

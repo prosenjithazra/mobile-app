@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 80,
+    paddingBottom: 48,
   },
   storeVisualBox: {
     height: 150,
