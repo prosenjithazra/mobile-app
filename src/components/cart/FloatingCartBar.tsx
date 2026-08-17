@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShoppingBag, ArrowRight } from 'lucide-react-native';
 import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
@@ -10,11 +11,16 @@ interface FloatingCartBarProps {
 }
 
 export const FloatingCartBar: React.FC<FloatingCartBarProps> = ({ onPress, bottom }) => {
+  const insets = useSafeAreaInsets();
   const { cartItemCount, cartTotal, cartStore } = useApp();
 
   if (cartItemCount === 0) return null;
 
-  const defaultBottom = Platform.select({ ios: 86, default: 76 });
+  const bottomInset = insets.bottom;
+  const bottomPadding = bottomInset > 0 ? bottomInset + 4 : Platform.select({ ios: 20, default: 12 });
+  const tabBarHeight = 54 + bottomPadding;
+
+  const defaultBottom = tabBarHeight + 10;
   const bottomPosition = bottom !== undefined ? bottom : defaultBottom;
 
   return (

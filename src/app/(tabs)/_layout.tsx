@@ -1,18 +1,24 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Home, Store, Search, ShoppingBag, User } from 'lucide-react-native';
-import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
+import { Palette, Typography, Shadows } from '@/constants/theme';
 import { FloatingCartBar } from '@/components/cart/FloatingCartBar';
 import { useApp } from '@/context/AppContext';
 
 export default function TabLayout() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { orders } = useApp();
 
   const activeOrdersCount = orders.filter(
     (o) => o.status !== 'delivered' && o.status !== 'cancelled'
   ).length;
+
+  const bottomInset = insets.bottom;
+  const bottomPadding = bottomInset > 0 ? bottomInset + 4 : Platform.select({ ios: 20, default: 12 });
+  const tabBarHeight = 54 + bottomPadding;
 
   return (
     <View style={{ flex: 1, backgroundColor: Palette.ivoryBg }}>
@@ -22,8 +28,16 @@ export default function TabLayout() {
           tabBarShowLabel: true,
           tabBarActiveTintColor: Palette.terracotta,
           tabBarInactiveTintColor: Palette.charcoalSubtle,
-          tabBarStyle: styles.tabBar,
+          tabBarStyle: [
+            styles.tabBar,
+            {
+              height: tabBarHeight,
+              paddingBottom: bottomPadding,
+            },
+          ],
+          tabBarItemStyle: styles.tabBarItem,
           tabBarLabelStyle: styles.tabBarLabel,
+          tabBarIconStyle: styles.tabBarIcon,
         }}>
         <Tabs.Screen
           name="index"
@@ -85,16 +99,23 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderColor: '#EFEAE1',
-    height: Platform.select({ ios: 82, android: 68, default: 68 }),
-    paddingBottom: Platform.select({ ios: 24, android: 10, default: 10 }),
-    paddingTop: 8,
+    paddingTop: 6,
     ...Shadows.soft,
+  },
+  tabBarItem: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 2,
+  },
+  tabBarIcon: {
+    marginBottom: 1,
   },
   tabBarLabel: {
     fontFamily: Typography.fontFamily,
     fontSize: 11,
     fontWeight: '700',
-    marginTop: 2,
+    marginTop: 0,
+    marginBottom: 0,
   },
   badgeStyle: {
     backgroundColor: Palette.terracotta,
