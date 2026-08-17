@@ -1,0 +1,51 @@
+import { NotificationItem } from '@/types';
+
+export const NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: 'notif-1',
+    title: 'Your order is being prepared 🛍️',
+    message: 'Subir Da from Maa Durga Stores has started packing your Gobindobhog rice and fresh items.',
+    timeAgo: '10 min ago',
+    type: 'order',
+    read: false,
+    orderId: 'order-kl1024',
+    iconName: 'Package',
+  },
+  {
+    id: 'notif-2',
+    title: 'Weekend Haat is live! 🌾',
+    message: 'Get flat 10% OFF on all fresh greens and farm eggs using code WEEKENDHAAT.',
+    timeAgo: '2 hours ago',
+    type: 'offer',
+    read: false,
+    iconName: 'Tag',
+  },
+  {
+    id: 'notif-3',
+    title: 'New store joined your neighbourhood 📍',
+    message: 'Dutta Organic Greens & Fruits is now taking orders in New Town Action Area 1.',
+    timeAgo: 'Yesterday',
+    type: 'store',
+    read: true,
+    iconName: 'Store',
+  },
+  {
+    id: 'notif-4',
+    title: 'Order #KL0982 delivered 🎉',
+    message: 'Your sweet curd and fresh paneer from Ghosh Dairy was delivered safely.',
+    timeAgo: '1 day ago',
+    type: 'order',
+    read: true,
+    orderId: 'order-kl0982',
+    iconName: 'CheckCircle2',
+  },
+  {
+    id: 'notif-5',
+    title: 'Welcome to Paara Kolkata! 🌟',
+    message: 'Your local shops are now in your pocket. Enjoy ₹100 OFF on your first 3 orders.',
+    timeAgo: '3 days ago',
+    type: 'system',
+    read: true,
+    iconName: 'Sparkles',
+  },
+];

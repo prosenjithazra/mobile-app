@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "newApp",
+    "name": "Paara - Kolkata Grocery",
     "slug": "newApp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,6 +11,8 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.prosenjit.kolkatagrocery",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -37,6 +39,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b0f5f232-f6a6-41c9-b1f1-26f613b17487"
+      }
+    },
+    "owner": "prosenjit_hazra"
   }
 }
