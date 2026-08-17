@@ -23,3 +23,22 @@ h1, h2, h3, .poiret-font {
 * {
   box-sizing: border-box;
 }
+
+input,
+textarea,
+select,
+button,
+[contenteditable],
+[role="textbox"],
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  outline-color: transparent !important;
+  outline-style: none !important;
+  outline-width: 0 !important;
+  box-shadow: none;
+}

@@ -9,6 +9,7 @@ import {
   Image,
   Switch,
   Alert,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -414,6 +415,7 @@ const styles = StyleSheet.create({
     color: Palette.charcoal,
     borderWidth: 1,
     borderColor: Palette.surfaceBorder,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : {}),
   },
   catChipsRow: {
     gap: 8,

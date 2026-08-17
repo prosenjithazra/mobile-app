@@ -121,6 +121,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-around',
     paddingTop: 6,
+    paddingHorizontal: 14,
     width: '100%',
   },
   tabItem: {

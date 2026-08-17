@@ -8,6 +8,7 @@ import {
   Image,
   TextInput,
   Switch,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -80,12 +81,22 @@ export default function VendorProductsScreen() {
         contentContainerStyle={styles.scrollContent}>
         <View style={styles.productsList}>
           {filteredProducts.map((product) => (
-            <View key={product.id} style={[styles.productCard, Shadows.soft]}>
+            <TouchableOpacity
+              key={product.id}
+              activeOpacity={0.88}
+              onPress={() => router.push(`/vendor/edit-product/${product.id}` as any)}
+              style={[styles.productCard, Shadows.soft]}>
               <Image source={{ uri: product.imageUrl }} style={styles.productImg} />
 
               <View style={styles.productInfo}>
-                <View style={styles.categoryPill}>
-                  <Text style={styles.categoryText}>{product.categoryName}</Text>
+                <View style={styles.cardHeaderRow}>
+                  <View style={styles.categoryPill}>
+                    <Text style={styles.categoryText}>{product.categoryName}</Text>
+                  </View>
+                  <View style={styles.editPill}>
+                    <Edit2 size={10} color={Palette.terracotta} />
+                    <Text style={styles.editText}>Edit</Text>
+                  </View>
                 </View>
 
                 <Text style={styles.productName} numberOfLines={1}>
@@ -124,7 +135,7 @@ export default function VendorProductsScreen() {
                   />
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           ))}
         </View>
       </ScrollView>
@@ -203,6 +214,7 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily,
     fontSize: 14,
     color: Palette.charcoal,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : {}),
   },
   scrollContent: {
     padding: 16,
@@ -229,19 +241,39 @@ const styles = StyleSheet.create({
   productInfo: {
     flex: 1,
   },
+  cardHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
   categoryPill: {
     backgroundColor: Palette.sandBg,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     alignSelf: 'flex-start',
-    marginBottom: 4,
   },
   categoryText: {
     fontFamily: Typography.fontFamily,
     fontSize: 9.5,
     fontWeight: '700',
     color: Palette.charcoalMuted,
+  },
+  editPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Palette.terracottaLight,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    gap: 3,
+  },
+  editText: {
+    fontFamily: Typography.fontFamily,
+    fontSize: 9.5,
+    fontWeight: '800',
+    color: Palette.terracottaDark,
   },
   productName: {
     fontFamily: Typography.fontFamily,

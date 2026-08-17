@@ -41,7 +41,11 @@ export default function VendorLayout() {
             height: tabBarHeight,
             paddingTop: 6,
             paddingBottom: bottomPadding,
+            paddingHorizontal: 14,
             ...Shadows.soft,
+          },
+          tabBarItemStyle: {
+            paddingHorizontal: 2,
           },
         }}>
         <Tabs.Screen
@@ -108,6 +112,13 @@ export default function VendorLayout() {
         />
         <Tabs.Screen
           name="add-product"
+          options={{
+            href: null,
+            headerShown: false,
+          }}
+        />
+        <Tabs.Screen
+          name="edit-product/[id]"
           options={{
             href: null,
             headerShown: false,

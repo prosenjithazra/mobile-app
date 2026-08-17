@@ -39,6 +39,8 @@ interface AppContextType {
   // Products & Vendor Catalog State
   products: Product[];
   addProduct: (product: Omit<Product, 'id'>) => Product;
+  updateProduct: (productId: string, data: Partial<Product>) => void;
+  deleteProduct: (productId: string) => void;
   updateProductStock: (productId: string, inStock: boolean, stockCount?: number) => void;
 
   // Wishlist State
@@ -234,6 +236,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     setProducts((prev) => [newProduct, ...prev]);
     return newProduct;
+  };
+
+  const updateProduct = (productId: string, data: Partial<Product>) => {
+    setProducts((prev) =>
+      prev.map((p) => (p.id === productId ? { ...p, ...data } : p))
+    );
+  };
+
+  const deleteProduct = (productId: string) => {
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
   };
 
   const updateProductStock = (productId: string, inStock: boolean, stockCount?: number) => {
@@ -457,6 +469,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleStoreStatus,
         products,
         addProduct,
+        updateProduct,
+        deleteProduct,
         updateProductStock,
         wishlist,
         toggleWishlist,

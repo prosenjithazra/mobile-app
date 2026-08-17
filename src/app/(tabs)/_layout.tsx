@@ -43,7 +43,11 @@ export default function TabLayout() {
             height: tabBarHeight,
             paddingTop: 6,
             paddingBottom: bottomPadding,
+            paddingHorizontal: 14,
             ...Shadows.soft,
+          },
+          tabBarItemStyle: {
+            paddingHorizontal: 2,
           },
         }}>
         <Tabs.Screen
