@@ -18,7 +18,7 @@ import { Offer } from '@/types';
 
 export default function OffersScreen() {
   const router = useRouter();
-  const { appliedCoupon, applyCoupon } = useApp();
+  const { appliedCoupon, applyCoupon, cartItemCount } = useApp();
 
   const handleApplyOffer = (offer: Offer) => {
     if (appliedCoupon?.id === offer.id) {
@@ -51,7 +51,10 @@ export default function OffersScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 80 : 16 },
+        ]}>
         {/* Top Banner */}
         <View style={[styles.topBanner, Shadows.soft]}>
           <Sparkles size={20} color={Palette.mustardDark} />

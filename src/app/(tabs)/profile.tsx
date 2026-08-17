@@ -30,7 +30,7 @@ import { useApp } from '@/context/AppContext';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { currentLocation, wishlist, orders, setUserRole } = useApp();
+  const { currentLocation, wishlist, orders, setUserRole, cartItemCount } = useApp();
 
   const handleSwitchToVendor = () => {
     setUserRole('vendor');
@@ -47,7 +47,10 @@ export default function ProfileScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 80 : 16 },
+        ]}>
         {/* User Card */}
         <View style={[styles.userCard, Shadows.soft]}>
           <View style={styles.avatarBox}>

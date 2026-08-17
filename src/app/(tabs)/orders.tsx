@@ -24,7 +24,7 @@ import { Order } from '@/types';
 
 export default function OrdersHistoryScreen() {
   const router = useRouter();
-  const { orders, reorder } = useApp();
+  const { orders, reorder, cartItemCount } = useApp();
   const [activeTab, setActiveTab] = useState<'active' | 'past'>('active');
 
   const activeOrders = orders.filter(
@@ -99,7 +99,10 @@ export default function OrdersHistoryScreen() {
       {/* Orders List */}
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 80 : 16 },
+        ]}>
         {displayedOrders.map((order) => {
           const badge = getStatusBadge(order.status);
           const isOngoing = order.status !== 'delivered' && order.status !== 'cancelled';

@@ -30,7 +30,7 @@ import { INITIAL_ORDERS } from '@/data/orders';
 export default function OrderTrackScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { orders, advanceOrderStatus } = useApp();
+  const { orders, advanceOrderStatus, cartItemCount } = useApp();
 
   const order = orders.find((o) => o.id === id) || INITIAL_ORDERS[0];
 
@@ -66,7 +66,10 @@ export default function OrderTrackScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 80 : 16 },
+        ]}>
         {/* Estimated Time Card */}
         <View style={[styles.etaCard, Shadows.card]}>
           <View style={styles.etaHeaderRow}>

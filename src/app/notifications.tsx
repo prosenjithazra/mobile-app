@@ -25,7 +25,7 @@ import { NotificationItem } from '@/types';
 
 export default function NotificationsScreen() {
   const router = useRouter();
-  const { notifications, markNotificationAsRead, markAllNotificationsAsRead } = useApp();
+  const { notifications, markNotificationAsRead, markAllNotificationsAsRead, cartItemCount } = useApp();
 
   const getNotifIcon = (iconName?: string) => {
     switch (iconName) {
@@ -76,7 +76,10 @@ export default function NotificationsScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 80 : 16 },
+        ]}>
         <View style={styles.notificationsList}>
           {notifications.map((notif) => (
             <TouchableOpacity
