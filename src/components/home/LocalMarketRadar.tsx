@@ -167,6 +167,8 @@ export const LocalMarketRadar: React.FC<LocalMarketRadarProps> = ({
               </View>
               <View style={styles.metaDivider} />
               <Text style={styles.metaItemTag}>{selectedStore.categoryTags[0]}</Text>
+            </View>
+
             <TouchableOpacity
               activeOpacity={0.88}
               onPress={() => onSelectStore(selectedStore)}
