@@ -76,11 +76,11 @@ export default function VendorDashboard() {
                 { backgroundColor: currentStore.isOpen ? Palette.success : Palette.danger },
               ]}
             />
-            <View>
-              <Text style={styles.statusHeading}>
-                Store is currently {currentStore.isOpen ? 'OPEN & TAKING ORDERS' : 'CLOSED'}
+            <View style={styles.statusTextCol}>
+              <Text style={styles.statusHeading} numberOfLines={1}>
+                Store is {currentStore.isOpen ? 'OPEN & Taking Orders' : 'CLOSED'}
               </Text>
-              <Text style={styles.statusSub}>
+              <Text style={styles.statusSub} numberOfLines={1}>
                 {currentStore.isOpen
                   ? 'Neighbourhood customers can order directly'
                   : 'Orders paused. Toggle to start accepting'}
@@ -276,7 +276,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 80,
+    paddingBottom: 24,
   },
   storeStatusCard: {
     backgroundColor: Palette.cardBg,
@@ -292,14 +292,17 @@ const styles = StyleSheet.create({
   statusLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
     flex: 1,
     paddingRight: 10,
   },
+  statusTextCol: {
+    flex: 1,
+  },
   statusDotLarge: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
   },
   statusHeading: {
     fontFamily: Typography.fontFamily,
@@ -309,7 +312,7 @@ const styles = StyleSheet.create({
   },
   statusSub: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     color: Palette.charcoalMuted,
     marginTop: 1,
   },
