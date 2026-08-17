@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
+import { View, Text, StyleSheet, Platform } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Home, Store, Search, ShoppingBag, User } from 'lucide-react-native';
@@ -17,20 +17,15 @@ export default function TabLayout() {
   ).length;
 
   const isIOS = Platform.OS === 'ios';
-  const isWeb = Platform.OS === 'web';
   const bottomInset = insets.bottom;
 
   const bottomPadding = isIOS
-    ? (bottomInset > 0 ? bottomInset : 26)
-    : isWeb
-    ? 20
-    : (bottomInset > 0 ? bottomInset + 8 : 18);
+    ? (bottomInset > 0 ? bottomInset : 24)
+    : (bottomInset > 0 ? bottomInset + 4 : 8);
 
   const tabBarHeight = isIOS
-    ? (bottomInset > 0 ? 56 + bottomInset : 86)
-    : isWeb
-    ? 78
-    : (bottomInset > 0 ? 58 + bottomInset + 8 : 76);
+    ? (bottomInset > 0 ? 56 + bottomInset : 82)
+    : (bottomInset > 0 ? 56 + bottomInset + 4 : 66);
 
   return (
     <View style={{ flex: 1, backgroundColor: Palette.ivoryBg }}>
@@ -38,6 +33,7 @@ export default function TabLayout() {
         screenOptions={{
           headerShown: false,
           tabBarShowLabel: true,
+          tabBarLabelPosition: 'below-icon',
           tabBarActiveTintColor: Palette.terracotta,
           tabBarInactiveTintColor: Palette.charcoalSubtle,
           tabBarStyle: {
@@ -45,19 +41,20 @@ export default function TabLayout() {
             borderTopWidth: 1,
             borderColor: '#EFEAE1',
             height: tabBarHeight,
-            paddingTop: 8,
+            paddingTop: 6,
             paddingBottom: bottomPadding,
             ...Shadows.soft,
           },
-          tabBarLabelStyle: styles.tabBarLabel,
-          tabBarIconStyle: styles.tabBarIcon,
         }}>
         <Tabs.Screen
           name="index"
           options={{
             title: 'Home',
+            tabBarLabel: ({ color }) => (
+              <Text style={[styles.tabBarLabel, { color }]}>Home</Text>
+            ),
             tabBarIcon: ({ color, focused }) => (
-              <Home size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+              <Home size={21} color={color} strokeWidth={focused ? 2.5 : 2} />
             ),
           }}
         />
@@ -65,8 +62,11 @@ export default function TabLayout() {
           name="stores"
           options={{
             title: 'Stores',
+            tabBarLabel: ({ color }) => (
+              <Text style={[styles.tabBarLabel, { color }]}>Stores</Text>
+            ),
             tabBarIcon: ({ color, focused }) => (
-              <Store size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+              <Store size={21} color={color} strokeWidth={focused ? 2.5 : 2} />
             ),
           }}
         />
@@ -74,8 +74,11 @@ export default function TabLayout() {
           name="search"
           options={{
             title: 'Search',
+            tabBarLabel: ({ color }) => (
+              <Text style={[styles.tabBarLabel, { color }]}>Search</Text>
+            ),
             tabBarIcon: ({ color, focused }) => (
-              <Search size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+              <Search size={21} color={color} strokeWidth={focused ? 2.5 : 2} />
             ),
           }}
         />
@@ -83,10 +86,13 @@ export default function TabLayout() {
           name="orders"
           options={{
             title: 'Orders',
+            tabBarLabel: ({ color }) => (
+              <Text style={[styles.tabBarLabel, { color }]}>Orders</Text>
+            ),
             tabBarBadge: activeOrdersCount > 0 ? activeOrdersCount : undefined,
             tabBarBadgeStyle: styles.badgeStyle,
             tabBarIcon: ({ color, focused }) => (
-              <ShoppingBag size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+              <ShoppingBag size={21} color={color} strokeWidth={focused ? 2.5 : 2} />
             ),
           }}
         />
@@ -94,8 +100,11 @@ export default function TabLayout() {
           name="profile"
           options={{
             title: 'Profile',
+            tabBarLabel: ({ color }) => (
+              <Text style={[styles.tabBarLabel, { color }]}>Profile</Text>
+            ),
             tabBarIcon: ({ color, focused }) => (
-              <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+              <User size={21} color={color} strokeWidth={focused ? 2.5 : 2} />
             ),
           }}
         />
@@ -108,15 +117,11 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  tabBarIcon: {
-    marginTop: 2,
-  },
   tabBarLabel: {
-    fontFamily: Typography.fontFamily,
     fontSize: 11,
     fontWeight: '700',
-    marginTop: 3,
-    marginBottom: 4,
+    textAlign: 'center',
+    marginTop: 2,
   },
   badgeStyle: {
     backgroundColor: Palette.terracotta,
