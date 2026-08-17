@@ -75,18 +75,18 @@ export default function StoreDetailsScreen() {
             </TouchableOpacity>
           </View>
         </SafeAreaView>
-
-        {/* Shopkeeper Floating Avatar */}
-        <View style={styles.ownerAvatarPill}>
-          <Image source={{ uri: store.avatarUrl }} style={styles.ownerAvatarImg} />
-        </View>
       </View>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
         {/* Store Header Info Card */}
-        <View style={[styles.storeInfoCard, Shadows.soft]}>
+        <View style={[styles.storeInfoCard, Shadows.card]}>
+          {/* Shopkeeper Floating Avatar overlapping banner and card */}
+          <View style={styles.ownerAvatarPill}>
+            <Image source={{ uri: store.avatarUrl }} style={styles.ownerAvatarImg} />
+          </View>
+
           <View style={styles.titleRow}>
             <View style={styles.titleCol}>
               <Text style={styles.storeName}>{store.name}</Text>
@@ -266,8 +266,8 @@ const styles = StyleSheet.create({
   },
   ownerAvatarPill: {
     position: 'absolute',
-    bottom: -16,
-    right: 18,
+    top: -24,
+    right: 14,
     width: 48,
     height: 48,
     borderRadius: Radius.sm,
@@ -276,40 +276,45 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: Palette.sandBg,
     ...Shadows.card,
+    zIndex: 10,
   },
   ownerAvatarImg: {
     width: '100%',
     height: '100%',
   },
   scrollContent: {
-    paddingBottom: 110,
+    paddingBottom: 90,
   },
   storeInfoCard: {
     backgroundColor: Palette.cardBg,
-    marginHorizontal: 16,
-    marginTop: 10,
+    marginHorizontal: 14,
+    marginTop: -22,
     borderRadius: Radius.card,
-    padding: 16,
+    padding: 14,
+    paddingTop: 16,
     borderWidth: 1,
     borderColor: Palette.surfaceBorder,
+    position: 'relative',
+    zIndex: 5,
   },
   titleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
+    paddingRight: 52,
   },
   titleCol: {
     flex: 1,
   },
   storeName: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: '900',
     color: Palette.charcoal,
   },
   bengaliName: {
     fontFamily: Typography.bengaliFontFamily,
-    fontSize: 12.5,
+    fontSize: 12,
     color: Palette.charcoalMuted,
     marginTop: 1,
   },
@@ -320,6 +325,7 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: Radius.xs,
     gap: 4,
+    alignSelf: 'flex-start',
   },
   openBadgeActive: {
     backgroundColor: Palette.sageLight,
@@ -334,56 +340,56 @@ const styles = StyleSheet.create({
   },
   openText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '800',
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginTop: 10,
+    gap: 6,
+    marginTop: 8,
     flexWrap: 'wrap',
   },
   ratingBox: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Palette.mustardLight,
-    paddingHorizontal: 7,
-    paddingVertical: 3.5,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
     borderRadius: Radius.xs,
-    gap: 4,
+    gap: 3,
   },
   ratingNumber: {
     fontFamily: Typography.fontFamily,
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: '800',
     color: Palette.charcoal,
   },
   ratingCount: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     color: Palette.charcoalMuted,
   },
   metaChip: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Palette.sandBg,
-    paddingHorizontal: 7,
-    paddingVertical: 3.5,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
     borderRadius: Radius.xs,
-    gap: 4,
+    gap: 3,
   },
   metaChipText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     color: Palette.charcoalMuted,
     fontWeight: '600',
   },
   storyCard: {
     backgroundColor: '#FAF5EC',
     borderRadius: Radius.card,
-    padding: 10,
-    marginTop: 12,
+    padding: 9,
+    marginTop: 10,
     borderWidth: 1,
     borderColor: '#EFE5D0',
   },
@@ -391,70 +397,70 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    marginBottom: 4,
+    marginBottom: 3,
   },
   storyTitle: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: '800',
     color: Palette.mustardDark,
   },
   storyText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11.5,
+    fontSize: 11,
     color: Palette.charcoalMuted,
-    lineHeight: 16,
+    lineHeight: 15,
     fontStyle: 'italic',
   },
   addressRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 6,
-    marginTop: 10,
+    gap: 5,
+    marginTop: 8,
   },
   addressText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11.5,
+    fontSize: 11,
     color: Palette.charcoalMuted,
     flex: 1,
-    lineHeight: 15,
+    lineHeight: 14,
   },
   freeDeliveryBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 5,
     backgroundColor: Palette.sageLight,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: Radius.xs,
-    marginTop: 10,
+    marginTop: 8,
   },
   freeDeliveryBannerText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: '700',
     color: Palette.sageDark,
   },
   categoriesSection: {
-    marginTop: 16,
+    marginTop: 10,
   },
   sectionHeading: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '800',
     color: Palette.charcoal,
-    paddingHorizontal: 16,
-    marginBottom: 8,
+    paddingHorizontal: 14,
+    marginBottom: 6,
   },
   categoryScroll: {
-    paddingHorizontal: 16,
-    gap: 8,
-    paddingBottom: 4,
+    paddingHorizontal: 14,
+    gap: 7,
+    paddingBottom: 2,
   },
   catChip: {
     backgroundColor: Palette.cardBg,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: Radius.button,
     borderWidth: 1,
     borderColor: Palette.surfaceBorder,
@@ -465,7 +471,7 @@ const styles = StyleSheet.create({
   },
   catChipText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 12.5,
+    fontSize: 12,
     fontWeight: '700',
     color: Palette.charcoalMuted,
   },
@@ -473,14 +479,14 @@ const styles = StyleSheet.create({
     color: Palette.white,
   },
   productsSection: {
-    marginTop: 12,
-    paddingHorizontal: 16,
+    marginTop: 8,
+    paddingHorizontal: 14,
   },
   productsCount: {
     fontFamily: Typography.fontFamily,
-    fontSize: 12,
+    fontSize: 11.5,
     color: Palette.charcoalMuted,
-    marginBottom: 10,
+    marginBottom: 8,
     fontWeight: '600',
   },
   productsGrid: {
@@ -490,6 +496,6 @@ const styles = StyleSheet.create({
   },
   gridItemWrapper: {
     width: '48.5%',
-    marginBottom: 12,
+    marginBottom: 8,
   },
 });
