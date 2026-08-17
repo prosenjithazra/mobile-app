@@ -32,9 +32,17 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { currentLocation, wishlist, orders, setUserRole, cartItemCount } = useApp();
 
-  const handleSwitchToVendor = () => {
-    setUserRole('vendor');
-    router.push('/vendor/dashboard');
+  const handleLogout = () => {
+    Alert.alert('Sign Out', 'Are you sure you want to sign out from Paara?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Sign Out',
+        style: 'destructive',
+        onPress: () => {
+          router.replace('/');
+        },
+      },
+    ]);
   };
 
   return (
@@ -107,32 +115,6 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Switch to Shopkeeper Mode Banner */}
-        <TouchableOpacity
-          activeOpacity={0.88}
-          onPress={handleSwitchToVendor}
-          style={[styles.vendorBanner, Shadows.card]}>
-          <View style={styles.vendorBannerContent}>
-            <View style={styles.vendorIconBox}>
-              <Store size={22} color={Palette.white} />
-            </View>
-            <View style={styles.vendorTextCol}>
-              <View style={styles.partnerPill}>
-                <Sparkles size={10} color={Palette.mustardDark} />
-                <Text style={styles.partnerText}>Shopkeeper Partner Mode</Text>
-              </View>
-              <Text style={styles.vendorTitle}>Switch to Vendor App 🏪</Text>
-              <Text style={styles.vendorSubtitle}>
-                Manage Maa Durga Stores inventory, live orders & daily sales.
-              </Text>
-            </View>
-          </View>
-          <View style={styles.vendorActionRow}>
-            <Text style={styles.vendorActionText}>Open Vendor Dashboard</Text>
-            <ArrowRight size={14} color={Palette.terracotta} strokeWidth={2.5} />
-          </View>
-        </TouchableOpacity>
-
         {/* Menu Items List */}
         <View style={[styles.menuCard, Shadows.soft]}>
           <TouchableOpacity
@@ -198,6 +180,23 @@ export default function ProfileScreen() {
             <View style={styles.menuItemTextCol}>
               <Text style={styles.menuItemTitle}>Customer Support</Text>
               <Text style={styles.menuItemSub}>Help with orders & delivery questions</Text>
+            </View>
+            <ChevronRight size={16} color={Palette.charcoalSubtle} />
+          </TouchableOpacity>
+
+          <View style={styles.menuDivider} />
+
+          {/* Sign Out */}
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={handleLogout}
+            style={styles.menuItem}>
+            <View style={[styles.menuIconBox, { backgroundColor: Palette.dangerLight }]}>
+              <LogOut size={16} color={Palette.danger} />
+            </View>
+            <View style={styles.menuItemTextCol}>
+              <Text style={[styles.menuItemTitle, { color: Palette.danger }]}>Sign Out</Text>
+              <Text style={styles.menuItemSub}>Exit customer account</Text>
             </View>
             <ChevronRight size={16} color={Palette.charcoalSubtle} />
           </TouchableOpacity>

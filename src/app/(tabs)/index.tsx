@@ -84,18 +84,6 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.headerRight}>
-          {/* Quick Switch to Vendor Mode Button */}
-          <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={() => {
-              setUserRole('vendor');
-              router.push('/vendor/dashboard');
-            }}
-            style={styles.vendorModeBtn}>
-            <StoreIcon size={12} color={Palette.mustardDark} />
-            <Text style={styles.vendorModeText}>Shop Mode</Text>
-          </TouchableOpacity>
-
           {/* Notification Bell */}
           <TouchableOpacity
             activeOpacity={0.8}

@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Image,
+  Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +21,7 @@ import {
   Edit2,
   ExternalLink,
   Tag,
+  LogOut,
 } from 'lucide-react-native';
 import { Palette, Typography, Radius, Shadows } from '@/constants/theme';
 import { useApp } from '@/context/AppContext';
@@ -33,6 +35,19 @@ export default function VendorProfileScreen() {
   const handlePreviewOnCustomerApp = () => {
     setUserRole('customer');
     router.push(`/stores/${currentStore.id}`);
+  };
+
+  const handleLogout = () => {
+    Alert.alert('Exit Merchant Portal', 'Are you sure you want to sign out from the seller portal?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Sign Out',
+        style: 'destructive',
+        onPress: () => {
+          router.replace('/');
+        },
+      },
+    ]);
   };
 
   return (
@@ -168,6 +183,14 @@ export default function VendorProfileScreen() {
             style={[styles.previewCustomerBtn, Shadows.soft]}>
             <ExternalLink size={16} color={Palette.white} />
             <Text style={styles.previewCustomerText}>Preview Store in Customer App</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={handleLogout}
+            style={styles.logoutBtn}>
+            <LogOut size={16} color={Palette.danger} />
+            <Text style={styles.logoutText}>Exit Merchant Portal (Sign Out)</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -386,7 +409,22 @@ const styles = StyleSheet.create({
   previewCustomerText: {
     fontFamily: Typography.fontFamily,
     color: Palette.white,
-    fontSize: 14.5,
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  logoutBtn: {
+    backgroundColor: Palette.dangerLight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 13,
+    borderRadius: Radius.button,
+    gap: 8,
+  },
+  logoutText: {
+    fontFamily: Typography.fontFamily,
+    color: Palette.danger,
+    fontSize: 13.5,
     fontWeight: '800',
   },
 });
