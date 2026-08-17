@@ -74,7 +74,7 @@ export default function ProductDetailsScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Top Header */}
+      {/* Top Fixed Header with Solid Background */}
       <SafeAreaView style={styles.topHeader} edges={['top']}>
         <TouchableOpacity
           activeOpacity={0.8}
@@ -82,6 +82,10 @@ export default function ProductDetailsScreen() {
           style={styles.headerBtn}>
           <ArrowLeft size={20} color={Palette.charcoal} />
         </TouchableOpacity>
+
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {product.name}
+        </Text>
 
         <View style={styles.headerRight}>
           <TouchableOpacity activeOpacity={0.8} style={styles.headerBtn}>
@@ -255,25 +259,33 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.ivoryBg,
   },
   topHeader: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
+    backgroundColor: Palette.white,
+    borderBottomWidth: 1,
+    borderColor: Palette.surfaceBorder,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    zIndex: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    zIndex: 100,
+    ...Shadows.soft,
+  },
+  headerTitle: {
+    fontFamily: Typography.serifFontFamily,
+    fontSize: 15,
+    fontWeight: '800',
+    color: Palette.charcoal,
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 8,
   },
   headerBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Palette.sandBg,
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.soft,
   },
   headerRight: {
     flexDirection: 'row',

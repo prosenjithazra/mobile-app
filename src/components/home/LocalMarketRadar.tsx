@@ -167,13 +167,13 @@ export const LocalMarketRadar: React.FC<LocalMarketRadarProps> = ({
               </View>
               <View style={styles.metaDivider} />
               <Text style={styles.metaItemTag}>{selectedStore.categoryTags[0]}</Text>
-            </View>
-
             <TouchableOpacity
-              activeOpacity={0.85}
+              activeOpacity={0.88}
               onPress={() => onSelectStore(selectedStore)}
               style={styles.visitStoreButton}>
-              <Text style={styles.visitStoreText}>Visit {selectedStore.name.split(' ')[0]}</Text>
+              <Text style={styles.visitStoreText} numberOfLines={1}>
+                Visit {selectedStore.name}
+              </Text>
               <ArrowRight size={14} color={Palette.white} strokeWidth={2.5} />
             </TouchableOpacity>
           </View>
@@ -182,13 +182,15 @@ export const LocalMarketRadar: React.FC<LocalMarketRadarProps> = ({
 
       {/* Explore Neighbourhood Button */}
       <TouchableOpacity
-        activeOpacity={0.8}
+        activeOpacity={0.85}
         onPress={onExploreAll}
         style={styles.exploreNeighbourhoodBtn}>
-        <Sparkles size={14} color={Palette.charcoal} />
-        <Text style={styles.exploreNeighbourhoodText}>
-          Explore all {stores.length} shops in {currentNeighbourhood.split(',')[0]}
-        </Text>
+        <View style={styles.exploreBtnLeft}>
+          <Sparkles size={14} color={Palette.terracotta} />
+          <Text style={styles.exploreNeighbourhoodText} numberOfLines={1}>
+            Explore all {stores.length} shops in {currentNeighbourhood.split(',')[0]}
+          </Text>
+        </View>
         <ArrowRight size={14} color={Palette.charcoal} strokeWidth={2.5} />
       </TouchableOpacity>
     </View>
@@ -505,31 +507,42 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 7,
+    paddingVertical: 9,
+    paddingHorizontal: 14,
     borderRadius: Radius.button,
-    marginTop: 4,
-    gap: 5,
+    marginTop: 6,
+    gap: 6,
   },
   visitStoreText: {
     fontFamily: Typography.fontFamily,
     color: Palette.white,
     fontWeight: '800',
-    fontSize: 12.5,
+    fontSize: 13,
   },
   exploreNeighbourhoodBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     backgroundColor: '#ECE3D0',
-    paddingVertical: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
     borderRadius: Radius.button,
     marginTop: 8,
-    gap: 6,
+    borderWidth: 1,
+    borderColor: '#DFD5C0',
+  },
+  exploreBtnLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flex: 1,
+    paddingRight: 8,
   },
   exploreNeighbourhoodText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 12.5,
+    fontSize: 12,
     fontWeight: '800',
     color: Palette.charcoal,
+    flex: 1,
   },
 });
