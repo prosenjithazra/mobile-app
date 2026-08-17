@@ -565,11 +565,11 @@ const styles = StyleSheet.create({
   },
   buyNowBtn: {
     flex: 1,
+    height: 44,
     backgroundColor: Palette.charcoal,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 10,
     borderRadius: Radius.button,
     gap: 6,
   },

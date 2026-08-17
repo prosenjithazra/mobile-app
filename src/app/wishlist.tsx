@@ -19,7 +19,7 @@ import { Product } from '@/types';
 
 export default function WishlistScreen() {
   const router = useRouter();
-  const { wishlist, products } = useApp();
+  const { wishlist, products, cartItemCount } = useApp();
 
   const savedProducts = products.filter((p) => wishlist.includes(p.id));
 
@@ -50,7 +50,10 @@ export default function WishlistScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 16 },
+        ]}>
         {savedProducts.length > 0 ? (
           <View style={styles.gridContainer}>
             {savedProducts.map((product) => (

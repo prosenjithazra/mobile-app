@@ -31,7 +31,7 @@ import { Product } from '@/types';
 export default function StoreDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { stores, products } = useApp();
+  const { stores, products, cartItemCount } = useApp();
 
   const store = stores.find((s) => s.id === id) || STORES[0];
 
@@ -56,7 +56,10 @@ export default function StoreDetailsScreen() {
     <View style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 16 },
+        ]}>
         {/* Top Banner Image with Floating Actions */}
         <View style={styles.bannerContainer}>
           <Image source={{ uri: store.bannerUrl }} style={styles.bannerImage} resizeMode="cover" />

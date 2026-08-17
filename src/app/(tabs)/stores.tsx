@@ -26,7 +26,7 @@ import { Store } from '@/types';
 
 export default function StoresScreen() {
   const router = useRouter();
-  const { stores, currentLocation } = useApp();
+  const { stores, currentLocation, cartItemCount } = useApp();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'open' | 'fast' | 'topRated'>('all');
 
@@ -152,7 +152,10 @@ export default function StoresScreen() {
       {/* Stores List */}
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 16 },
+        ]}>
         {filteredStores.map((store) => (
           <NearbyStoreCard
             key={store.id}

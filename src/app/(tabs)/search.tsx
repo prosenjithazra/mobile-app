@@ -28,7 +28,7 @@ import { Product, Store } from '@/types';
 
 export default function SearchScreen() {
   const router = useRouter();
-  const { products, stores } = useApp();
+  const { products, stores, cartItemCount } = useApp();
   const [query, setQuery] = useState('');
 
   const recentSearches = [
@@ -103,7 +103,10 @@ export default function SearchScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 16 },
+        ]}>
         {query.trim().length === 0 ? (
           // Default State: Recent & Trending
           <View style={styles.initialStateContainer}>

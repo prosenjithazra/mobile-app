@@ -27,7 +27,7 @@ import { Product } from '@/types';
 export default function CategoryScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { products } = useApp();
+  const { products, cartItemCount } = useApp();
 
   const category = CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
   const [sortBy, setSortBy] = useState<'popular' | 'priceLow' | 'priceHigh'>('popular');
@@ -74,7 +74,10 @@ export default function CategoryScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}>
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 16 },
+        ]}>
         {/* Category Hero Banner */}
         <View style={[styles.heroCard, { backgroundColor: category.accentColor + '18' }]}>
           <View style={styles.heroTextCol}>

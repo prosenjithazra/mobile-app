@@ -38,6 +38,7 @@ export default function HomeScreen() {
     products,
     unreadNotificationCount,
     setUserRole,
+    cartItemCount,
   } = useApp();
 
   const [refreshing, setRefreshing] = useState(false);
@@ -112,7 +113,10 @@ export default function HomeScreen() {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: cartItemCount > 0 ? 68 : 14 },
+        ]}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
