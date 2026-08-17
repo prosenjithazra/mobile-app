@@ -16,9 +16,21 @@ export default function TabLayout() {
     (o) => o.status !== 'delivered' && o.status !== 'cancelled'
   ).length;
 
+  const isIOS = Platform.OS === 'ios';
+  const isWeb = Platform.OS === 'web';
   const bottomInset = insets.bottom;
-  const bottomPadding = bottomInset > 0 ? bottomInset + 4 : Platform.select({ ios: 20, default: 12 });
-  const tabBarHeight = 54 + bottomPadding;
+
+  const bottomPadding = isIOS
+    ? (bottomInset > 0 ? bottomInset : 26)
+    : isWeb
+    ? 20
+    : (bottomInset > 0 ? bottomInset + 8 : 18);
+
+  const tabBarHeight = isIOS
+    ? (bottomInset > 0 ? 56 + bottomInset : 86)
+    : isWeb
+    ? 78
+    : (bottomInset > 0 ? 58 + bottomInset + 8 : 76);
 
   return (
     <View style={{ flex: 1, backgroundColor: Palette.ivoryBg }}>
@@ -28,14 +40,15 @@ export default function TabLayout() {
           tabBarShowLabel: true,
           tabBarActiveTintColor: Palette.terracotta,
           tabBarInactiveTintColor: Palette.charcoalSubtle,
-          tabBarStyle: [
-            styles.tabBar,
-            {
-              height: tabBarHeight,
-              paddingBottom: bottomPadding,
-            },
-          ],
-          tabBarItemStyle: styles.tabBarItem,
+          tabBarStyle: {
+            backgroundColor: '#FFFFFF',
+            borderTopWidth: 1,
+            borderColor: '#EFEAE1',
+            height: tabBarHeight,
+            paddingTop: 8,
+            paddingBottom: bottomPadding,
+            ...Shadows.soft,
+          },
           tabBarLabelStyle: styles.tabBarLabel,
           tabBarIconStyle: styles.tabBarIcon,
         }}>
@@ -95,27 +108,15 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  tabBar: {
-    backgroundColor: '#FFFFFF',
-    borderTopWidth: 1,
-    borderColor: '#EFEAE1',
-    paddingTop: 6,
-    ...Shadows.soft,
-  },
-  tabBarItem: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 2,
-  },
   tabBarIcon: {
-    marginBottom: 1,
+    marginTop: 2,
   },
   tabBarLabel: {
     fontFamily: Typography.fontFamily,
     fontSize: 11,
     fontWeight: '700',
-    marginTop: 0,
-    marginBottom: 0,
+    marginTop: 3,
+    marginBottom: 4,
   },
   badgeStyle: {
     backgroundColor: Palette.terracotta,

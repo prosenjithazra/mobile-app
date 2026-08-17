@@ -16,9 +16,15 @@ export const FloatingCartBar: React.FC<FloatingCartBarProps> = ({ onPress, botto
 
   if (cartItemCount === 0) return null;
 
+  const isIOS = Platform.OS === 'ios';
+  const isWeb = Platform.OS === 'web';
   const bottomInset = insets.bottom;
-  const bottomPadding = bottomInset > 0 ? bottomInset + 4 : Platform.select({ ios: 20, default: 12 });
-  const tabBarHeight = 54 + bottomPadding;
+
+  const tabBarHeight = isIOS
+    ? (bottomInset > 0 ? 56 + bottomInset : 86)
+    : isWeb
+    ? 78
+    : (bottomInset > 0 ? 58 + bottomInset + 8 : 76);
 
   const defaultBottom = tabBarHeight + 10;
   const bottomPosition = bottom !== undefined ? bottom : defaultBottom;
