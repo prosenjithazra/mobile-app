@@ -23,7 +23,7 @@ export const FloatingCartBar: React.FC<FloatingCartBarProps> = ({ onPress, botto
     ? (bottomInset > 0 ? 56 + bottomInset : 82)
     : (bottomInset > 0 ? 56 + bottomInset + 4 : 66);
 
-  const defaultBottom = tabBarHeight + 10;
+  const defaultBottom = tabBarHeight + 4;
   const bottomPosition = bottom !== undefined ? bottom : defaultBottom;
 
   return (
@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
   cartBar: {
     backgroundColor: Palette.terracotta,
     borderRadius: Radius.card,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

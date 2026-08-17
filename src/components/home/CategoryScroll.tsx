@@ -77,44 +77,44 @@ export const CategoryScroll: React.FC<CategoryScrollProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    marginVertical: 10,
+    marginVertical: 4,
   },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    marginBottom: 12,
+    paddingHorizontal: 14,
+    marginBottom: 6,
   },
   sectionTitle: {
     fontFamily: Typography.serifFontFamily,
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '800',
     color: Palette.charcoal,
     letterSpacing: -0.2,
   },
   sectionSubtitle: {
     fontFamily: Typography.bengaliFontFamily,
-    fontSize: 11,
+    fontSize: 10.5,
     color: Palette.charcoalMuted,
     marginTop: 1,
   },
   countBadge: {
     backgroundColor: Palette.sandBg,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 7,
+    paddingVertical: 2.5,
     borderRadius: Radius.xs,
   },
   countText: {
     fontFamily: Typography.fontFamily,
-    fontSize: 10.5,
+    fontSize: 10,
     fontWeight: '700',
     color: Palette.charcoalMuted,
   },
   scrollContent: {
-    paddingHorizontal: 12,
-    gap: 10,
-    paddingBottom: 6,
+    paddingHorizontal: 10,
+    gap: 8,
+    paddingBottom: 2,
   },
   categoryCard: {
     width: 96,
