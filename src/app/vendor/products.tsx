@@ -57,7 +57,8 @@ export default function VendorProductsScreen() {
           activeOpacity={0.85}
           onPress={() => router.push('/vendor/add-product')}
           style={styles.addTopBtn}>
-          <Plus size={16} color={Palette.white} />
+          <Plus size={14} color={Palette.white} strokeWidth={2.5} />
+          <Text style={styles.addTopBtnText}>Add Product</Text>
         </TouchableOpacity>
       </View>
 
@@ -127,15 +128,6 @@ export default function VendorProductsScreen() {
           ))}
         </View>
       </ScrollView>
-
-      {/* Floating Add Product CTA */}
-      <TouchableOpacity
-        activeOpacity={0.88}
-        onPress={() => router.push('/vendor/add-product')}
-        style={[styles.floatingAddBtn, Shadows.floating]}>
-        <Plus size={20} color={Palette.white} strokeWidth={3} />
-        <Text style={styles.floatingAddText}>Add New Product</Text>
-      </TouchableOpacity>
     </SafeAreaView>
   );
 }
@@ -178,12 +170,19 @@ const styles = StyleSheet.create({
     color: Palette.charcoalMuted,
   },
   addTopBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: Palette.terracotta,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: Palette.terracotta,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: Radius.button,
+    gap: 5,
+  },
+  addTopBtnText: {
+    fontFamily: Typography.fontFamily,
+    color: Palette.white,
+    fontSize: 12.5,
+    fontWeight: '800',
   },
   searchBar: {
     flexDirection: 'row',
@@ -207,7 +206,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 90,
+    paddingBottom: 24,
   },
   productsList: {
     gap: 12,
@@ -297,23 +296,5 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily,
     fontSize: 11,
     fontWeight: '700',
-  },
-  floatingAddBtn: {
-    position: 'absolute',
-    bottom: 74,
-    right: 18,
-    backgroundColor: Palette.terracotta,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 18,
-    borderRadius: 9999,
-    gap: 8,
-  },
-  floatingAddText: {
-    fontFamily: Typography.fontFamily,
-    color: Palette.white,
-    fontSize: 14,
-    fontWeight: '800',
   },
 });
